@@ -37,7 +37,7 @@ export default function FloatingLanguage() {
 
   return (
     <div
-      className="fixed left-4 z-[60] sm:left-6"
+      className="fixed left-4 z-[46] sm:left-6"
       style={{ bottom: "calc(1.5rem + var(--consent-bar-height, 0px) + var(--addbar-height, 0px))" }}
     >
       {open && (

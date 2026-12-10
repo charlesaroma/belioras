@@ -25,7 +25,7 @@ export default function FeaturedCategoriesSection() {
                   src={collection.image}
                   alt={collection.name}
                   loading="lazy"
-                  className="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  className="aspect-[3/4] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
                 />
               </div>
 

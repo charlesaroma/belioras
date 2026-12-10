@@ -8,6 +8,7 @@ import { useContentVersion } from "@/context/ContentContext";
 import { useToast } from "@/context/ToastContext";
 import { useAsyncData } from "@/hooks/useAsyncData";
 import { getNavigationForEditing } from "@/services/catalog/navigationApi";
+import { getProducts } from "@/services/catalog/productsApi";
 import DashHeaderActions from "@/AdminDashboard/components/DashHeaderActions";
 import SaveBar from "@/AdminDashboard/components/SaveBar";
 import { MAX_TILES, getHomeTilesForEditing, saveHomeTiles } from "@/services/content/homeApi";
@@ -30,6 +31,8 @@ export default function DashHome() {
   const { data: stored, loading, error, refresh } = useAsyncData(getHomeTilesForEditing, [contentVersion]);
   const { data: nav } = useAsyncData(getNavigationForEditing, [contentVersion]);
   const pages = nav?.items ? menuPages(nav.items) : [];
+  // The shop's own pieces, so a tile's photo can be one of them.
+  const { data: products } = useAsyncData(getProducts, [contentVersion]);
 
   // null means "not edited yet, show what loaded". `baseVersion` is captured
   // on the first edit, because the stored tiles can refresh mid-edit.
@@ -118,6 +121,7 @@ export default function DashHome() {
             index={i}
             total={draft.length}
             pages={pages}
+            products={products}
             editable={editable}
             onChange={(change) => patch(tile.id, change)}
             onMove={(delta) => move(i, delta)}

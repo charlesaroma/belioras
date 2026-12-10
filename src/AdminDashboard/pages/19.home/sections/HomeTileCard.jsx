@@ -1,20 +1,23 @@
 /* Admin Dashboard Page: Home - HomeTileCard */
 import { useRef, useState } from "react";
-import { ArrowDown, ArrowUp, ImagePlus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Images, ImagePlus, Trash2, Upload } from "lucide-react";
 
 import Field from "@/components/ui/Field";
 import { ACCEPT, uploadImage } from "@/AdminDashboard/lib/imageUpload";
 import { useToast } from "@/context/ToastContext";
 import { cn } from "@/utils/cn";
+import HomeTilePhotoPicker from "./HomeTilePhotoPicker";
 
 const ACTION = "inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] transition-colors disabled:pointer-events-none disabled:opacity-40";
 
 /** One home page tile: its photo, name, tagline and the menu page it opens. */
-export default function HomeTileCard({ tile, index, total, pages, editable, onChange, onMove, onRemove }) {
+export default function HomeTileCard({ tile, index, total, pages, products, editable, onChange, onMove, onRemove }) {
   const inputRef = useRef(null);
   const { toast } = useToast();
   const [uploading, setUploading] = useState(false);
-  const linked = pages.some((p) => p.url === tile.url);
+  const [picking, setPicking] = useState(0); // a changing key remounts the picker fresh
+  const page = pages.find((p) => p.url === tile.url);
+  const linked = Boolean(page);
 
   const upload = async (file) => {
     if (!file) return;
@@ -62,7 +65,34 @@ export default function HomeTileCard({ tile, index, total, pages, editable, onCh
             e.target.value = "";
           }}
         />
+        {editable && (
+          <div className="mt-2 flex flex-col gap-1.5">
+            <button type="button" className={cn(ACTION, "text-gold-700 hover:text-espresso")} disabled={uploading} onClick={() => setPicking((n) => n + 1)}>
+              <Images className="size-3.5" aria-hidden="true" />
+              Choose from your products
+            </button>
+            <button type="button" className={cn(ACTION, "text-espresso-soft hover:text-espresso")} disabled={uploading} onClick={() => inputRef.current?.click()}>
+              <Upload className="size-3.5" aria-hidden="true" />
+              Upload photo
+            </button>
+          </div>
+        )}
         <p className="mt-1.5 text-[11px] text-espresso-soft">Portrait, 3:4. Shown cropped to fill.</p>
+        {picking > 0 && (
+          <HomeTilePhotoPicker
+            key={picking}
+            open
+            tile={tile}
+            target={page?.target}
+            products={products}
+            onClose={() => setPicking(0)}
+            onChoose={(image) => {
+              onChange({ image });
+              setPicking(0);
+              toast("Photo chosen. Save the tiles to show it in the shop.", "success");
+            }}
+          />
+        )}
       </div>
 
       <div className="min-w-0 flex-1 space-y-3">

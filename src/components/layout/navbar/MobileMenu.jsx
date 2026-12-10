@@ -87,7 +87,6 @@ export default function MobileMenu({ open, onClose, categories, onSearchOpen }) 
               <MobileMenuNav categories={categories} t={t} onClose={onClose} />
 
               <MobileMenuAccount
-                user={user}
                 isAdmin={isAdmin}
                 t={t}
                 wishlistCount={wishlistCount}
