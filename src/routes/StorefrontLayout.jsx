@@ -9,7 +9,6 @@ import FloatingLanguage from "@/components/layout/FloatingLanguage";
 import CookieConsent from "@/components/layout/CookieConsent";
 import BagSync from "@/components/layout/BagSync";
 import ImageGuard from "@/components/layout/ImageGuard";
-import ScreenshotShield from "@/components/layout/ScreenshotShield";
 
 export default function StorefrontLayout() {
   return (
@@ -28,7 +27,6 @@ export default function StorefrontLayout() {
       <CookieConsent />
       <BagSync />
       <ImageGuard />
-      <ScreenshotShield />
     </div>
   );
 }
