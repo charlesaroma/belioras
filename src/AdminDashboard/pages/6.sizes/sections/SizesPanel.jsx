@@ -35,7 +35,7 @@ export default function SizesPanel() {
   // never shows an order the server does not have. Saves run one at a time.
   const [optimistic, setOptimistic] = useState(null);
   const saving = useRef(Promise.resolve());
-  const rows = (optimistic?.over === stored ? optimistic.list : stored) ?? [];
+  const rows = (optimistic && optimistic.over === stored ? optimistic.list : stored) ?? [];
 
   const saveOrder = (next) => {
     setOptimistic({ over: stored, list: next });

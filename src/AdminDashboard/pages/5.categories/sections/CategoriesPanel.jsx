@@ -39,7 +39,7 @@ export default function CategoriesPanel() {
   // land out of order.
   const [optimistic, setOptimistic] = useState(null);
   const saving = useRef(Promise.resolve());
-  const list = (optimistic?.over === categories ? optimistic.list : categories) ?? [];
+  const list = (optimistic && optimistic.over === categories ? optimistic.list : categories) ?? [];
 
   const move = (from, to) => {
     const next = reorder(list, from, to);
