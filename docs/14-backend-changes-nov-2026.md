@@ -16,6 +16,7 @@ The client asked for a batch of storefront changes (17–18 Nov 2026). Most are 
 | 9 | Product page texts | Keep `settings.productPage` | **Required** if the settings schema is strict |
 | 10 | Pre-order pieces | Store and return `isPreOrder` on products | **Required**: the field is dropped today |
 | 11 | Size list order | New `PUT taxonomy/sizes/order`, list returned in stored order | **Required**: the order cannot be saved today |
+| 12 | Featured Collection photos on the home page | Keep `settings.home.featured` | **Required** if the settings schema is strict |
 
 ---
 
@@ -236,6 +237,26 @@ PUT /admin/taxonomy/sizes/order
 Until this exists the dashboard puts the list back and says the server cannot store the order yet.
 
 **Done when:** in Dashboard › Sizes & Guides you drag 8" above 10", or press Natural order, reload, and the order holds; a dress's size buttons and the shop's size filter follow it.
+
+## 12. Home page: Featured Collection photos (December 2026)
+
+**Frontend (in progress):** Dashboard › Home page gets a Featured Collection panel. Staff pick up to four pieces for the four-photo block on the home page, choose which of each piece's photos it shows, and set their order. With nothing picked, the block stays automatic: the first four pieces labelled Featured, each with its lead photo.
+
+**Server:** accept, store and return one more key under settings `home`, beside `home.instagram`:
+
+```
+home.featured: [{
+  productId: string,   // an existing product id
+  image: string,       // one of that product's photo URLs
+}]                     // 0 to 4 entries, kept in the order sent
+```
+
+- Return it on both the admin and the storefront settings GET. Return `featured: []` when none are picked.
+- If a product is deleted, drop its entry (or the storefront skips it; either is fine).
+
+Until settings responses carry `home.featured`, the dashboard leaves it out of the save and shows "Waiting on a server update".
+
+**Done when:** in Dashboard › Home page you pick four pieces, change one photo and the order, save, reload the home page, and the Featured Collection shows exactly those photos in that order.
 
 ---
 
