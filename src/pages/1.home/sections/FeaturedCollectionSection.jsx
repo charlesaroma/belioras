@@ -7,6 +7,7 @@ import { useContentVersion } from "../../../context/ContentContext";
 import { useLanguage } from "../../../context/LanguageContext";
 import { getFeaturedCollection } from "../../../services/catalog/catalogApi";
 import { cn } from "../../../utils/cn";
+import { watermarked } from "../../../utils/watermark";
 
 /* Grid and photo shape for however many pieces the collection holds */
 const LAYOUT = {
@@ -40,7 +41,7 @@ export default function FeaturedCollectionSection() {
         {photos.map((product) => (
           <span key={product.id} className="group/photo block overflow-hidden bg-ivory-300">
             <img
-              src={product.images[0]}
+              src={watermarked(product.images[0])}
               alt={product.name}
               loading="lazy"
               className={cn(

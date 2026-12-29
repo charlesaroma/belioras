@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 
 import { useAsyncData } from "../../../hooks/useAsyncData";
 import { getHomeTiles } from "../../../services/content/homeApi";
+import { watermarked } from "../../../utils/watermark";
 
 /**
  * The photo tiles under "Explore the Collection". Edited in the dashboard under
@@ -22,7 +23,7 @@ export default function FeaturedCategoriesSection() {
             <Link key={collection.id} to={collection.url} className="group block">
               <div className="relative overflow-hidden bg-ivory-300">
                 <img
-                  src={collection.image}
+                  src={watermarked(collection.image)}
                   alt={collection.name}
                   loading="lazy"
                   className="aspect-[3/4] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"

@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
 
 import { cn } from "../../../utils/cn";
+import { watermarked } from "../../../utils/watermark";
 
 /**
  * The photos full screen, for the close look fabric and hair texture need.
@@ -117,7 +118,7 @@ export default function ProductLightbox({ photos, start = 0, name, onClose }) {
       >
         <img
           key={photos[at]}
-          src={photos[at]}
+          src={watermarked(photos[at])}
           alt={name}
           draggable={false}
           onClick={toggleZoom}
@@ -154,7 +155,7 @@ export default function ProductLightbox({ photos, start = 0, name, onClose }) {
                 onClick={() => { setZoom(null); setAt(i); }}
                 className={cn("relative aspect-[3/4] w-12 shrink-0 overflow-hidden bg-ivory-200 transition-opacity sm:w-14", i === at ? "outline outline-1 outline-offset-2 outline-espresso" : "opacity-55 hover:opacity-100")}
               >
-                <img src={src} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
+                <img src={watermarked(src)} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
               </button>
             ))}
           </div>

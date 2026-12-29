@@ -1,6 +1,8 @@
 /* Result Grid And Empty State */
 import { Link } from "react-router-dom";
 
+import { watermarked } from "../../../../utils/watermark";
+
 export default function SearchPanelResults({
   results,
   trimmed,
@@ -41,7 +43,7 @@ export default function SearchPanelResults({
             >
               <div className="aspect-[3/4] overflow-hidden bg-ivory-300">
                 <img
-                  src={product.images?.[0]}
+                  src={watermarked(product.images?.[0])}
                   alt=""
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

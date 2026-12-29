@@ -8,6 +8,7 @@ import { useToast } from "../../context/ToastContext";
 import { useWishlist } from "../../context/WishlistContext";
 import { cn } from "../../utils/cn";
 import QuickView from "./QuickView";
+import { watermarked } from "../../utils/watermark";
 
 /**
  * A round icon button that swells like a drop of liquid on hover or focus:
@@ -70,7 +71,7 @@ export default function ProductCard({ product }) {
       <Link to={`/product/${slug}`} className="block overflow-hidden bg-ivory-200">
         <div className="relative aspect-[3/4] w-full">
           <img
-            src={images[0]}
+            src={watermarked(images[0])}
             alt={name}
             loading="lazy"
             className={cn(
@@ -80,7 +81,7 @@ export default function ProductCard({ product }) {
           />
           {secondImage && (
             <img
-              src={secondImage}
+              src={watermarked(secondImage)}
               alt=""
               aria-hidden="true"
               loading="lazy"

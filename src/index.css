@@ -722,6 +722,15 @@
  * with no dependency, and a real invoice — sequential number, VAT breakdown,
  * legal entity — is a document that has to be generated on the server.
  */
+/* Shop photos can't be long-pressed to Photos (iOS), dragged out or selected
+   (see ImageGuard). The dashboard sits outside .site-root and is untouched. */
+.site-root img,
+.site-root video {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
 @media print {
   /* Site chrome only: a document that prints its own header and footer (the
      invoice) marks them data-print so they stay. */
@@ -734,6 +743,12 @@
   [aria-label="Cookie notice"],
   .no-print {
     display: none !important;
+  }
+
+  /* No shop photos on paper or in "Save as PDF" (see ImageGuard). */
+  .site-root img,
+  .site-root video {
+    visibility: hidden !important;
   }
 
   /* Undo the fixed-header offset; there is no header on paper. */

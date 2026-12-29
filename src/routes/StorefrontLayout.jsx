@@ -8,10 +8,12 @@ import FloatingActions from "@/components/layout/FloatingActions";
 import FloatingLanguage from "@/components/layout/FloatingLanguage";
 import CookieConsent from "@/components/layout/CookieConsent";
 import BagSync from "@/components/layout/BagSync";
+import ImageGuard from "@/components/layout/ImageGuard";
+import ScreenshotShield from "@/components/layout/ScreenshotShield";
 
 export default function StorefrontLayout() {
   return (
-    <div className="flex min-h-dvh flex-col bg-ivory-50 text-espresso">
+    <div className="site-root flex min-h-dvh flex-col bg-ivory-50 text-espresso">
       <Navbar />
       <main className="flex-1">
         {/* Less-visited pages load on first visit (StorefrontRoutes); the
@@ -25,6 +27,8 @@ export default function StorefrontLayout() {
       <FloatingLanguage />
       <CookieConsent />
       <BagSync />
+      <ImageGuard />
+      <ScreenshotShield />
     </div>
   );
 }
