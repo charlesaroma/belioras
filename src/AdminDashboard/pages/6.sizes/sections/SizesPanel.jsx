@@ -14,7 +14,7 @@ import { naturalSizeOrder } from "@/AdminDashboard/lib/naturalSizeOrder";
 import { reorder, useDragReorder } from "@/AdminDashboard/lib/useDragReorder";
 import { cn } from "@/utils/cn";
 import { getTaxonomy } from "@/services/catalog/navigationApi";
-import { createSize, deleteSize, renameSize, reorderSizes, sizeUsage } from "@/services/catalog/sizesApi";
+import { createSize, deleteSize, getSizes, renameSize, reorderSizes, sizeUsage } from "@/services/catalog/sizesApi";
 
 /**
  * The size list a category offers from and a product picks within — XS, EU
@@ -71,10 +71,18 @@ export default function SizesPanel() {
   const closeDialog = () => setDialog((d) => ({ ...d, open: false }));
 
   const save = async (name) => {
-    const saved = dialog.initial ? await renameSize(dialog.initial.id, name) : await createSize(name);
+    const editing = dialog.initial;
+    const saved = editing ? await renameSize(editing.id, name) : await createSize(name);
     closeDialog();
     refresh();
-    toast(`${saved.name} ${dialog.initial ? "saved" : "added"}.`, "success");
+    // Only say it worked once the list the shop reads carries it: a create
+    // the server accepts but does not list back would otherwise look done.
+    const listed = (await getSizes({ realm: "staff" }).catch(() => null))?.some((v) => v.id === saved?.id && v.name === saved?.name);
+    if (listed === false) {
+      toast(`The server accepted ${saved.name} but doesn't list it yet, so the shop can't use it. Ask the backend to check new sizes.`, "error");
+      return;
+    }
+    toast(`${saved.name} ${editing ? "saved" : "added"}.`, "success");
   };
 
   const askDelete = (value) => {
@@ -202,7 +210,7 @@ export default function SizesPanel() {
         </ul>
       )}
 
-      <DetailValueDialog key={dialog.n} open={dialog.open} dimensionLabel="size" initial={dialog.initial} onClose={closeDialog} onSave={save} />
+      <DetailValueDialog key={dialog.n} open={dialog.open} dimensionLabel="size" placeholder="e.g. EU 38 · UK 5 · US 7" initial={dialog.initial} onClose={closeDialog} onSave={save} />
 
       <ConfirmDialog
         open={Boolean(pendingDelete)}

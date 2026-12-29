@@ -154,6 +154,12 @@
     "note": "Our shoes are made on European lasts and run true to size. Between sizes, we suggest the larger.",
     "rows": [
       {
+        "eu": 35,
+        "uk": 2,
+        "us": 4,
+        "cm": 21.8
+      },
+      {
         "eu": 36,
         "uk": 3,
         "us": 5,

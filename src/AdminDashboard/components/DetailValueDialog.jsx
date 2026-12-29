@@ -10,7 +10,7 @@ import { useToast } from "@/context/ToastContext";
  * Adds or renames one value within a detail dimension (Occasion, Fabric,
  * Style, Length, Hair) — just a name. Remount with a changing `key` per open.
  */
-export default function DetailValueDialog({ open, dimensionLabel, initial = null, onClose, onSave }) {
+export default function DetailValueDialog({ open, dimensionLabel, initial = null, onClose, onSave, placeholder = "e.g. Graduation" }) {
   const [name, setName] = useState(initial?.name ?? "");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -36,7 +36,7 @@ export default function DetailValueDialog({ open, dimensionLabel, initial = null
     <Modal open={open} onClose={onClose} title={initial ? `Rename "${initial.name}"` : `New ${dimensionLabel} value`} width="max-w-sm">
       <form onSubmit={submit} className="space-y-5">
         <Field label="Name" required helper="What shoppers filter by and see on the product form.">
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Graduation" autoFocus />
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder={placeholder} autoFocus />
         </Field>
 
         {error && (
