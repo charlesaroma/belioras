@@ -8,7 +8,6 @@ import { useToast } from "../../context/ToastContext";
 import { useWishlist } from "../../context/WishlistContext";
 import { cn } from "../../utils/cn";
 import QuickView from "./QuickView";
-import { watermarked } from "../../utils/watermark";
 
 /**
  * A card photo that picks its own fit. A portrait photo near the card's 3:4
@@ -103,13 +102,13 @@ export default function ProductCard({ product }) {
       <Link to={`/product/${slug}`} className="block overflow-hidden bg-ivory-200">
         <div className="relative aspect-[3/4] w-full">
           <CardPhoto
-            src={watermarked(images[0])}
+            src={images[0]}
             alt={name}
             className={secondImage ? "group-hover:opacity-0" : "group-hover:scale-[1.03]"}
           />
           {secondImage && (
             <CardPhoto
-              src={watermarked(secondImage)}
+              src={secondImage}
               alt=""
               aria-hidden="true"
               className="absolute inset-0 opacity-0 group-hover:scale-[1.03] group-hover:opacity-100"

@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 import { cn } from "../../../../utils/cn";
-import { watermarked } from "../../../../utils/watermark";
 
 export default function MegaMenuTileGrid({ tiles, onNavigate }) {
 
@@ -17,7 +16,7 @@ export default function MegaMenuTileGrid({ tiles, onNavigate }) {
             className="group/tile relative block h-full overflow-hidden rounded-md"
           >
             <img
-              src={watermarked(tile.image)}
+              src={tile.image}
               alt=""
               loading="lazy"
               className={cn(

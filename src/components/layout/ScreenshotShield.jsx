@@ -18,8 +18,7 @@ const PRINT_SCREEN_MS = 1500;
  * - The window losing focus or the tab being hidden, as when a screenshot app
  *   is opened; the page comes back the moment the shopper does.
  *
- * Phones give no warning, so this does nothing there; the watermark on
- * product photos (utils/watermark.js) is what protects those screenshots.
+ * Phones give no warning, so this does nothing there.
  *
  * The cover is switched straight on the element, not through React state, so
  * it is already painted when the capture happens.
