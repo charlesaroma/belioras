@@ -86,6 +86,13 @@ class ErrorBoundaryBase extends Component {
               "The rest of the site still works. You can try this page again, or head back to safety."}
           </p>
 
+          {!isDev && error?.message && (
+            <details className="mt-5 text-left text-[12px] text-espresso-soft">
+              <summary className="cursor-pointer text-center">Details</summary>
+              <p className="mt-2 break-words border border-umber-50 bg-espresso/[0.03] p-3">{String(error.message)}</p>
+            </details>
+          )}
+
           {isDev && (
             <pre className="mt-5 max-h-48 overflow-auto border border-umber-50 bg-espresso/[0.03] p-3 text-left text-[11px] leading-relaxed text-espresso-soft">
               {String(error?.stack ?? error)}
