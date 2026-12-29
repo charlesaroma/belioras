@@ -11,6 +11,38 @@ import QuickView from "./QuickView";
 import { watermarked } from "../../utils/watermark";
 
 /**
+ * A card photo that picks its own fit. A portrait photo near the card's 3:4
+ * shape, or taller, fills the frame from the top, so a model's face stays in.
+ * A wider or square photo (a clutch, earrings, a flat lay) is shown whole and
+ * centred with room around it, instead of having its sides cut off; multiply
+ * lets a white studio background melt into the card's own.
+ */
+const FILL_UNTIL = 0.86; // width over height: anything wider than this is shown whole
+
+function CardPhoto({ src, alt, className, ...props }) {
+  const [whole, setWhole] = useState(false);
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onLoad={(e) => {
+        const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
+        if (w && h) setWhole(w / h > FILL_UNTIL);
+      }}
+      className={cn(
+        "h-full w-full transition-all duration-700 ease-out",
+        whole ? "object-contain p-[8%] mix-blend-multiply" : "object-cover object-top",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+/**
  * A round icon button that swells like a drop of liquid on hover or focus:
  * it squashes and stretches (the `liquid-swell` keyframes in index.css), a soft
  * ring ripples out from it, and the icon pops. Colours never change.
@@ -70,22 +102,17 @@ export default function ProductCard({ product }) {
       <div className="relative overflow-hidden">
       <Link to={`/product/${slug}`} className="block overflow-hidden bg-ivory-200">
         <div className="relative aspect-[3/4] w-full">
-          <img
+          <CardPhoto
             src={watermarked(images[0])}
             alt={name}
-            loading="lazy"
-            className={cn(
-              "h-full w-full object-cover object-top transition-all duration-700 ease-out",
-              secondImage ? "group-hover:opacity-0" : "group-hover:scale-[1.03]",
-            )}
+            className={secondImage ? "group-hover:opacity-0" : "group-hover:scale-[1.03]"}
           />
           {secondImage && (
-            <img
+            <CardPhoto
               src={watermarked(secondImage)}
               alt=""
               aria-hidden="true"
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-all duration-700 ease-out group-hover:scale-[1.03] group-hover:opacity-100"
+              className="absolute inset-0 opacity-0 group-hover:scale-[1.03] group-hover:opacity-100"
             />
           )}
 
